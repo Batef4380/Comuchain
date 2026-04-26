@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ComuChain — Çanakkale Blockchain Topluluğu</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:    #00AAFF;
+      --purple:  #7B2FFF;
+      --mid:     #4B6EFF;
+      --bg:      #06060F;
+      --surface: #0D0D1E;
+      --card:    #111128;
+      --border:  rgba(123,47,255,.25);
+      --text:    #E8E8F4;
+      --muted:   #7878A8;
+      --grad:    linear-gradient(135deg, var(--blue), var(--purple));
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── GRID BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,170,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,170,255,.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+      background: rgba(6,6,15,.75);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .nav-logo span {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .875rem;
+      font-weight: 500;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-socials {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .nav-socials a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: all .2s;
+      text-decoration: none;
+    }
+
+    .nav-socials a:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: rgba(0,170,255,.08);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all .3s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 5% 80px;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(123,47,255,.18) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-glow-2 {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,170,255,.12) 0%, transparent 70%);
+      top: 30%;
+      left: 60%;
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: rgba(123,47,255,.1);
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--blue);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 8px var(--blue);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .4; }
+    }
+
+    .hero-logo {
+      width: 210px;
+      height: 210px;
+      object-fit: contain;
+      margin-bottom: 32px;
+      filter: drop-shadow(0 0 32px rgba(123,47,255,.6));
+      /* float animasyonu kaldırıldı */
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      margin-bottom: 20px;
+    }
+
+    .grad-text {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.65;
+      margin-bottom: 44px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      background: var(--grad);
+      color: #fff;
+      font-weight: 700;
+      font-size: .95rem;
+      text-decoration: none;
+      transition: opacity .2s, transform .2s, box-shadow .2s;
+      box-shadow: 0 0 32px rgba(123,47,255,.35);
+    }
+
+    .btn-primary:hover {
+      opacity: .9;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 40px rgba(123,47,255,.5);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+      font-size: .95rem;
+      text-decoration: none;
+      background: rgba(255,255,255,.03);
+      transition: all .2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--purple);
+      background: rgba(123,47,255,.08);
+      transform: translateY(-2px);
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-item {
+      background: var(--surface);
+      padding: 36px 24px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.4rem, 2.5vw, 2.4rem);
+      font-weight: 800;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: .85rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* ── SECTION ── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 64px 5%;
+    }
+
+    .section-label {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .about-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-ring {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .about-ring::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--blue), var(--purple), transparent, var(--blue));
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #fff calc(100% - 1px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #fff calc(100% - 1px));
+      animation: spin 8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .about-ring img {
+      width: 160px;
+      height: 160px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 24px rgba(123,47,255,.5));
+    }
+
+    /* ── EVENTS ── */
+    #etkinlikler { background: var(--surface); }
+
+    .events-header {
+      max-width: 1100px;
+      margin: 0 auto 56px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--grad);
+      opacity: 0;
+      transition: opacity .25s;
+    }
+
+    .card:hover {
+      border-color: rgba(123,47,255,.5);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(123,47,255,.15);
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      background: rgba(123,47,255,.15);
+      border: 1px solid rgba(123,47,255,.2);
+    }
+
+    .card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.65;
+    }
+
+    .card-tag {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: .75rem;
+      font-weight: 600;
+      background: rgba(0,170,255,.1);
+      color: var(--blue);
+      border: 1px solid rgba(0,170,255,.2);
+    }
+
+    /* ── PILLARS ── */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 56px auto 0;
+    }
+
+    .pillar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      transition: border-color .2s;
+    }
+
+    .pillar:hover { border-color: rgba(123,47,255,.4); }
+
+    .pillar-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .pillar h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .pillar p {
+      font-size: .85rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── JOIN ── */
+    #katil {
+      background: var(--surface);
+      text-align: center;
+    }
+
+    .join-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .social-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 44px auto 0;
+      max-width: 500px;
+    }
+
+    .social-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 28px 20px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      text-decoration: none;
+      color: var(--text);
+      transition: all .25s;
+      font-weight: 600;
+      font-size: .95rem;
+    }
+
+    .social-card svg { transition: transform .25s; }
+
+    .social-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(123,47,255,.2);
+    }
+
+    .social-card.twitter:hover { border-color: #1D9BF0; box-shadow: 0 16px 48px rgba(29,155,240,.2); }
+    .social-card.instagram:hover { border-color: #E1306C; box-shadow: 0 16px 48px rgba(225,48,108,.2); }
+
+    .social-handle {
+      font-size: .82rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 40px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: gap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .footer-logo img { width: 28px; height: 28px; object-fit: contain; }
+
+    .footer-logo span {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .footer-copy {
+      font-size: .82rem;
+      color: var(--text);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .footer-socials a {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      transition: all .2s;
+    }
+
+    .footer-socials a:hover {
+      color: var(--blue);
+      border-color: var(--blue);
+      background: rgba(0,170,255,.08);
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+    .reveal-delay-5 { transition-delay: .5s; }
+
+    /* ── TEAM CARDS ── */
+    #ekip { background: var(--surface); }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 16px;
+      max-width: 1100px;
+      margin: 56px auto 0;
+    }
+
+    /* Top row: 4 cards — offset by 1 col for stagger */
+    .tc-r1c1 { grid-column: 2 / 4;  grid-row: 1; }
+    .tc-r1c2 { grid-column: 4 / 6;  grid-row: 1; }
+    .tc-r1c3 { grid-column: 6 / 8;  grid-row: 1; }
+    .tc-r1c4 { grid-column: 8 / 10; grid-row: 1; }
+
+    /* Bottom row: 5 cards — full width */
+    .tc-r2c1 { grid-column: 1 / 3;  grid-row: 2; }
+    .tc-r2c2 { grid-column: 3 / 5;  grid-row: 2; }
+    .tc-r2c3 { grid-column: 5 / 7;  grid-row: 2; }
+    .tc-r2c4 { grid-column: 7 / 9;  grid-row: 2; }
+    .tc-r2c5 { grid-column: 9 / 11; grid-row: 2; }
+
+    @media (max-width: 768px) {
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .tc-r1c1,.tc-r1c2,.tc-r1c3,.tc-r1c4,
+      .tc-r2c1,.tc-r2c2,.tc-r2c3,.tc-r2c4,.tc-r2c5 {
+        grid-column: auto;
+        grid-row: auto;
+      }
+    }
+
+    .team-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .team-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--grad);
+      opacity: 0;
+      transition: opacity .25s;
+      pointer-events: none;
+      border-radius: 20px;
+    }
+
+    .team-card:hover {
+      border-color: rgba(123,47,255,.5);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 48px rgba(123,47,255,.18);
+    }
+
+    .team-card.baskan-card {
+      border-color: rgba(0,170,255,.35);
+      background: rgba(0,170,255,.04);
+    }
+
+    .tc-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+      border: 2px solid rgba(255,255,255,.15);
+      overflow: hidden;
+    }
+
+    .tc-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+    }
+
+    .baskan-card .tc-avatar {
+      width: 88px;
+      height: 88px;
+      font-size: 1.25rem;
+    }
+
+    .tc-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .tc-role {
+      font-size: .75rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .baskan-card .tc-role { color: var(--blue); font-weight: 600; }
+
+    .tc-socials {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      justify-content: center;
+    }
+
+    .tc-social-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      transition: all .2s;
+      background: rgba(255,255,255,.03);
+    }
+
+    .tc-social-btn:hover { border-color: var(--blue); color: var(--blue); background: rgba(0,170,255,.1); }
+    .tc-social-btn.tg:hover { border-color: #2AABEE; color: #2AABEE; background: rgba(42,171,238,.1); }
+
+    .tc-social-btn.disabled {
+      opacity: .25;
+      pointer-events: none;
+    }
+
+    /* ── UPCOMING EVENTS CTA ── */
+    .upcoming-cta {
+      max-width: 1100px;
+      margin: 40px auto 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .upcoming-cta h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .upcoming-cta p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .upcoming-btns {
+      display: flex;
+      gap: 12px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      /* NAV */
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      nav { padding: 0 4%; height: 60px; }
+
+      /* HERO */
+      .hero { padding: 80px 5% 48px; min-height: auto; }
+      .hero-logo { width: 135px; height: 135px; margin-bottom: 20px; }
+      h1 { font-size: 2rem; }
+      .hero-sub { font-size: .9rem; margin-bottom: 28px; }
+      .hero-btns { gap: 10px; }
+      .btn-primary, .btn-secondary { padding: 11px 20px; font-size: .85rem; }
+      .hero-glow { width: 300px; height: 300px; }
+      .hero-glow-2 { display: none; }
+
+      /* STATS */
+      .stats-bar { grid-template-columns: 1fr 1fr 1fr; }
+      .stat-item { padding: 18px 8px; }
+      .stat-num { font-size: 1.3rem; }
+      .stat-label { font-size: .7rem; }
+
+      /* SECTIONS */
+      section { padding: 56px 5%; }
+
+      /* ABOUT */
+      .about-grid { grid-template-columns: 1fr; gap: 24px; }
+      .about-visual { display: none; }
+      .section-title { font-size: 1.6rem; }
+      .section-desc { font-size: .9rem; }
+
+      /* EVENTS */
+      .cards-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .card { padding: 14px 10px; border-radius: 12px; }
+      .card-icon { width: 34px; height: 34px; font-size: .95rem; margin-bottom: 8px; border-radius: 10px; }
+      .card h3 { font-size: .78rem; margin-bottom: 0; }
+      .card p { display: none; }
+      .card-tag { display: none; }
+
+      /* UPCOMING CTA */
+      .upcoming-cta { padding: 20px; flex-direction: column; gap: 14px; }
+      .upcoming-btns { width: 100%; }
+      .upcoming-btns a { flex: 1; justify-content: center; }
+
+      /* PILLARS */
+      .pillars-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 28px; }
+      .pillar { padding: 14px; border-radius: 12px; gap: 12px; }
+      .pillar-icon { font-size: 1.1rem; }
+      .pillar h4 { font-size: .85rem; }
+      .pillar p { font-size: .75rem; }
+
+      /* TEAM */
+      .team-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px;
+      }
+      .tc-r1c1,.tc-r1c2,.tc-r1c3,.tc-r1c4,
+      .tc-r2c1,.tc-r2c2,.tc-r2c3,.tc-r2c4,.tc-r2c5 {
+        grid-column: auto !important;
+        grid-row: auto !important;
+      }
+      .team-card { padding: 16px 10px 14px; border-radius: 14px; }
+      .tc-avatar { width: 54px; height: 54px; margin-bottom: 10px; }
+      .baskan-card .tc-avatar { width: 60px; height: 60px; }
+      .tc-name { font-size: .78rem; }
+      .tc-role { font-size: .65rem; }
+      .tc-socials { gap: 6px; margin-top: 10px; }
+      .tc-social-btn { width: 26px; height: 26px; border-radius: 6px; }
+
+      /* JOIN */
+      .social-cards { grid-template-columns: 1fr; max-width: 260px; }
+      .social-card { padding: 20px; }
+
+      /* FOOTER */
+      footer { flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 28px 5%; }
+      footer img[src="walrus.png"] { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <img src="logo.png" alt="ComuChain" />
+      <span>ComuChain</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#hakkimizda">Hakkımızda</a></li>
+      <li><a href="#etkinlikler">Etkinlikler</a></li>
+      <li><a href="#misyon">Misyon</a></li>
+      <li><a href="#ekip">Ekip</a></li>
+      <li><a href="#katil">Katıl</a></li>
+    </ul>
+
+    <div class="nav-socials">
+      <!-- X / Twitter -->
+      <a href="https://x.com/Comuchain" target="_blank" rel="noopener" aria-label="Twitter">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.63 5.905-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+      </a>
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/comuchain" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+        </svg>
+      </a>
+    </div>
+
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-glow-2"></div>
+
+    <div class="badge">Çanakkale'nin Blockchain Topluluğu</div>
+
+    <img src="logo.png" alt="ComuChain Logo" class="hero-logo" />
+
+    <h1>
+      <span class="grad-text">ComuChain</span><br />
+      ile Geleceği İnşa Et
+    </h1>
+
+    <p class="hero-sub">
+      Çanakkale'den dünyaya uzanan bir blockchain topluluğu. Üniversite öğrencilerinden teknoloji meraklılarına, herkese açık etkinlikler, eğitimler ve networking.
+    </p>
+
+    <div class="hero-btns">
+      <a href="#katil" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        Topluluğa Katıl
+      </a>
+      <a href="#etkinlikler" class="btn-secondary">
+        Etkinlikler
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-item reveal">
+      <span class="stat-num">400+</span>
+      <span class="stat-label">Topluluk Üyesi</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <span class="stat-num">30+</span>
+      <span class="stat-label">Etkinlik Düzenlendi</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <span class="stat-num">20+</span>
+      <span class="stat-label">Şehir & Ülke</span>
+    </div>
+  </div>
+
+  <!-- HAKKIMIZDA -->
+  <section id="hakkimizda">
+    <div class="about-grid reveal">
+      <div>
+        <p class="section-label">Hakkımızda</p>
+        <h2 class="section-title">
+          Çanakkale'de<br />doğan bir<br /><span class="grad-text">Web3 hareketi</span>
+        </h2>
+        <p class="section-desc">
+          ComuChain, Çanakkale Onsekiz Mart Üniversitesi'nden doğan, şehir geneline yayılan bir blockchain ve Web3 topluluğudur. Amacımız; blok zinciri teknolojisini öğrenmek, anlatmak ve inşa etmek için bir araya gelen bireylere güçlü bir ortam sunmak.
+        </p>
+        <br />
+        <p class="section-desc">
+          Hem üniversite öğrencilerine yönelik teknik atölye çalışmaları hem de şehir genelinde herkese açık networking etkinlikleri düzenliyoruz.
+        </p>
+      </div>
+      <div class="about-visual">
+        <div class="about-ring">
+          <img src="logo.png" alt="ComuChain" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ETKİNLİKLER -->
+  <section id="etkinlikler">
+    <div class="events-header">
+      <p class="section-label">Etkinlikler</p>
+      <h2 class="section-title">Neler Yapıyoruz?</h2>
+      <p class="section-desc">
+        Öğrenmek, bağlantı kurmak ve büyümek için tasarlanmış çeşitli etkinlikler.
+      </p>
+    </div>
+    <div class="cards-grid">
+      <div class="card reveal">
+        <div class="card-icon">🎓</div>
+        <h3>Blockchain 101</h3>
+        <p>Blok zinciri teknolojisine yeni başlayanlar için temel eğitim serileri. Cüzdan oluşturmaktan DeFi'ye, NFT'den akıllı sözleşmelere kadar adım adım öğren.</p>
+        <span class="card-tag">Eğitim</span>
+      </div>
+      <div class="card reveal reveal-delay-1">
+        <div class="card-icon">🤝</div>
+        <h3>Networking Buluşmaları</h3>
+        <p>Şehirdeki merak eden herkese açık networking akşamları. Alanında uzman konuşmacılar, sektör temsilcileri ve topluluk üyeleriyle tanış.</p>
+        <span class="card-tag">Networking</span>
+      </div>
+      <div class="card reveal reveal-delay-2">
+        <div class="card-icon">⚡</div>
+        <h3>Üniversite Atölyeleri</h3>
+        <p>ÇOMÜ öğrencilerine yönelik hands-on teknik atölye çalışmaları. Solidity, smart contract geliştirme, Web3 projeler ve daha fazlası.</p>
+        <span class="card-tag">Teknik</span>
+      </div>
+      <div class="card reveal reveal-delay-3">
+        <div class="card-icon">🏆</div>
+        <h3>Hackathon & Etkinlikler</h3>
+        <p>Ekip kur, fikir geliştir, proje inşa et. Bölgesel ve ulusal hackathonlara katılım desteği ve internal fikir geliştirme yarışmaları.</p>
+        <span class="card-tag">Yarışma</span>
+      </div>
+      <div class="card reveal reveal-delay-4">
+        <div class="card-icon">💬</div>
+        <h3>Panel & Söyleşiler</h3>
+        <p>Blockchain endüstrisinin öncüleriyle gerçek zamanlı panel ve söyleşiler. Trend konuları, geleceğin teknolojilerini ve kariyer yollarını keşfet.</p>
+        <span class="card-tag">İçerik</span>
+      </div>
+      <div class="card reveal reveal-delay-5">
+        <div class="card-icon">🌐</div>
+        <h3>Web3 Proje Geliştirme</h3>
+        <p>Fikrinizi gerçek bir Web3 projesine dönüştür. Mentörlük, teknik destek ve topluluk geri bildirimiyle projeni hayata geçir.</p>
+        <span class="card-tag">Proje</span>
+      </div>
+    </div>
+
+    <div class="upcoming-cta reveal">
+      <div>
+        <h3>Yaklaşan Etkinlikler</h3>
+        <p>Güncel etkinlik duyuruları için sosyal medya kanallarımızı takip et.</p>
+      </div>
+      <div class="upcoming-btns">
+        <a href="https://x.com/Comuchain" target="_blank" rel="noopener" class="btn-primary" style="font-size:.85rem; padding:10px 20px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.63 5.905-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          Twitter / X
+        </a>
+        <a href="https://www.instagram.com/comuchain" target="_blank" rel="noopener" class="btn-primary" style="font-size:.85rem; padding:10px 20px; background:linear-gradient(135deg,#E1306C,#833AB4);box-shadow:0 0 32px rgba(225,48,108,.35);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EKİP -->
+  <section id="ekip">
+    <div style="max-width:1100px; margin:0 auto;">
+      <p class="section-label reveal">Yönetim Ekibi</p>
+      <h2 class="section-title reveal">ComuChain'i<br /><span class="grad-text">Birlikte İnşa Ediyoruz</span></h2>
+      <div class="team-grid">
+
+        <!-- X SVG -->
+        <!-- Telegram SVG -->
+
+        <!-- ÜST SIRA: Fotoğraflılar (4 kişi) -->
+
+        <!-- Batuhan Efe -->
+        <div class="team-card baskan-card tc-r1c1 reveal">
+          <div class="tc-avatar" style="box-shadow:0 0 24px rgba(123,47,255,.4);border-color:rgba(0,170,255,.5)"><img src="team_batuhan.jpg" alt="Batuhan Efe" /></div>
+          <div class="tc-name">Batuhan Efe</div>
+          <div class="tc-role">Topluluk Başkanı</div>
+          <div class="tc-socials">
+            <a href="https://x.com/batef4380" target="_blank" rel="noopener" class="tc-social-btn" title="X / Twitter">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.63 5.905-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://t.me/Batef4380" target="_blank" rel="noopener" class="tc-social-btn tg" title="Telegram">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Aziz Can -->
+        <div class="team-card tc-r1c2 reveal reveal-delay-1">
+          <div class="tc-avatar" style="box-shadow:0 0 18px rgba(16,185,129,.3);border-color:rgba(16,185,129,.5)"><img src="team_aziz.jpg" alt="Aziz Can" /></div>
+          <div class="tc-name">Aziz Can</div>
+          <div class="tc-role">Yönetim Üyesi</div>
+          <div class="tc-socials">
+            <a class="tc-social-btn disabled"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.63 5.905-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a class="tc-social-btn tg disabled"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+          </div>
+        </div>
+
+        <!-- Alperen Dan -->
+        <div class="team-card tc-r1c3 reveal reveal-delay-2">
+          <div class="tc-avatar" style="box-shadow:0 0 18px rgba(6,182,212,.3);border-color:rgba(6,182,212,.5)"><img src="team_alperen.jpg" alt="Alperen Dan" /></div>
+          <div class="tc-name">Alperen Dan</div>
+          <div class="tc-role">Yönetim Üyesi</div>
+          <div class="tc-socials">
+            <a class="tc-social-btn disabled"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.63 5.905-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a class="tc-social-btn tg disabled"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+          </div>
+        </div>
+
+        <!-- Mehmet Önal -->
+        <div class="team-card tc-r1c4 reveal reveal-delay-3">
+          <div class="tc-avatar" style="box-shadow:0 0 18px rgba(168,85,247,.3);border-color:rgba(168,85,247,.5)"><img src="team_mehmet.jpg" alt="Mehmet Önal" /></div>
+          <div class="tc-name">Mehmet Önal</div>
+          <div class="tc-role">Yönetim Üyesi</div>
+          <div class="tc-socials">
+            <a class="tc-social-btn disabled"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.63 5.905-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a class="tc-social-btn tg disabled"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+          </div>
+        </div>
+
+        <!-- ALT SIRA: 2 fotoğraflı + 3 fotoğrafsız -->
+
+        <!-- Baran Deniz -->
+        <div class="team-card tc-r2c1 reveal reveal-delay-1">
+          <div class="tc-avatar" style="box-shadow:0 0 18px rgba(99,102,241,.3);border-color:rgba(99,102,241,.5)"><img src="team_baran.jpg" alt="Baran Deniz" /></div>
+          <div class="tc-name">Baran Deniz</div>
+          <div class="tc-role">Yönetim Üyesi</div>
+          <div class="tc-socials">
+            <a class="tc-social-btn disabled"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.63 5.905-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a class="tc-social-btn tg disabled"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+          </div>
+        </div>
+
+        <!-- Serkan Çolak -->
+        <div class="team-card tc-r2c2 reveal reveal-delay-2">
+          <div class="tc-avatar" style="box-shadow:0 0 18px rgba(245,158,11,.3);border-color:rgba(245,158,11,.5)"><img src="team_serkan.jpg" alt="Serkan Çolak" /></div>
+          <div class="tc-name">Serkan Çolak</div>
+          <div class="tc-role">Yönetim Üyesi</div>
+          <div class="tc-socials">
+            <a class="tc-social-btn disabled"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.63 5.905-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a class="tc-social-btn tg disabled"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+          </div>
+        </div>
+
+        <!-- Aliya Ayşe -->
+        <div class="team-card tc-r2c3 reveal reveal-delay-3">
+          <div class="tc-avatar" style="background:linear-gradient(135deg,#00D4AA,#0099FF);box-shadow:0 0 18px rgba(0,212,170,.3)">AA</div>
+          <div class="tc-name">Aliya Ayşe</div>
+          <div class="tc-role">Yönetim Üyesi</div>
+          <div class="tc-socials">
+            <a class="tc-social-btn disabled"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.63 5.905-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a class="tc-social-btn tg disabled"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+          </div>
+        </div>
+
+        <!-- Ronay Tokdemir -->
+        <div class="team-card tc-r2c4 reveal reveal-delay-4">
+          <div class="tc-avatar" style="background:linear-gradient(135deg,#F97316,#EF4444);box-shadow:0 0 18px rgba(249,115,22,.3)">RT</div>
+          <div class="tc-name">Ronay Tokdemir</div>
+          <div class="tc-role">Yönetim Üyesi</div>
+          <div class="tc-socials">
+            <a class="tc-social-btn disabled"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.63 5.905-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a class="tc-social-btn tg disabled"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+          </div>
+        </div>
+
+        <!-- Yunus Emre -->
+        <div class="team-card tc-r2c5 reveal reveal-delay-5">
+          <div class="tc-avatar" style="background:linear-gradient(135deg,#EC4899,#7B2FFF);box-shadow:0 0 18px rgba(236,72,153,.3)">YE</div>
+          <div class="tc-name">Yunus Emre</div>
+          <div class="tc-role">Yönetim Üyesi</div>
+          <div class="tc-socials">
+            <a class="tc-social-btn disabled"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.63 5.905-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a class="tc-social-btn tg disabled"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MİSYON -->
+  <section id="misyon">
+    <div style="max-width:1100px; margin:0 auto;">
+      <p class="section-label">Misyon & Değerler</p>
+      <h2 class="section-title">Neden ComuChain?</h2>
+      <div class="pillars-grid">
+        <div class="pillar reveal">
+          <span class="pillar-icon">🔓</span>
+          <div>
+            <h4>Herkese Açık</h4>
+            <p>Teknik bilgin olsun ya da olmasın — blockchain'e merak duyan herkes burada yeri var.</p>
+          </div>
+        </div>
+        <div class="pillar reveal reveal-delay-1">
+          <span class="pillar-icon">🌊</span>
+          <div>
+            <h4>Yerel Köklü</h4>
+            <p>Çanakkale'den başlayarak Türkiye'nin Web3 haritasında iz bırakıyoruz.</p>
+          </div>
+        </div>
+        <div class="pillar reveal reveal-delay-2">
+          <span class="pillar-icon">🛠️</span>
+          <div>
+            <h4>Öğren & Uygula</h4>
+            <p>Sadece teori değil — gerçek projeler, hands-on atölyeler ve pratik deneyim.</p>
+          </div>
+        </div>
+        <div class="pillar reveal reveal-delay-3">
+          <span class="pillar-icon">🔗</span>
+          <div>
+            <h4>Bağlantı Kur</h4>
+            <p>Şehirdeki geliştiriciler, girişimciler ve merak edenlerle güçlü bir ağ oluştur.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATIL -->
+  <section id="katil">
+    <div class="join-inner">
+      <p class="section-label">Topluluğa Katıl</p>
+      <h2 class="section-title">
+        Bize <span class="grad-text">Katıl</span>
+      </h2>
+      <p class="section-desc" style="margin:0 auto;">
+        Bizi sosyal medyada takip et, etkinliklerden haberdar ol ve Çanakkale'nin blockchain topluluğunun bir parçası ol.
+      </p>
+
+      <div class="social-cards">
+        <a href="https://x.com/Comuchain" target="_blank" rel="noopener" class="social-card twitter">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.63 5.905-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <div>
+            <div>Twitter / X</div>
+            <div class="social-handle">@Comuchain</div>
+          </div>
+        </a>
+        <a href="https://www.instagram.com/comuchain" target="_blank" rel="noopener" class="social-card instagram">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+          </svg>
+          <div>
+            <div>Instagram</div>
+            <div class="social-handle">@comuchain</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="position:relative; overflow:visible;">
+    <a href="#" class="footer-logo">
+      <img src="logo.png" alt="ComuChain" />
+      <span>ComuChain</span>
+    </a>
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:center;">
+      <span class="footer-copy">© 2026 ComuChain · Çanakkale'nin Blockchain Topluluğu</span>
+      <span style="font-size:.72rem;color:var(--text);letter-spacing:.04em;">
+        Built on <span style="color:var(--blue);text-shadow:0 0 10px rgba(0,170,255,.6)">Walrus</span> · Deployed with <span style="color:var(--purple);text-shadow:0 0 10px rgba(123,47,255,.6)">Walgo</span>
+      </span>
+    </div>
+    <!-- Walrus mascot emerging from bottom -->
+    <img src="walrus.png" alt="" aria-hidden="true" style="
+      position: absolute;
+      left: calc(50% + 160px);
+      bottom: 0;
+      width: 180px;
+      opacity: 0.78;
+      pointer-events: none;
+      filter: drop-shadow(0 -4px 24px rgba(0,170,255,.4)) brightness(1.05) saturate(1.2);
+      z-index: 0;
+    " />
+
+    <div class="footer-socials" style="position:relative;z-index:1;">
+      <a href="https://x.com/Comuchain" target="_blank" rel="noopener" aria-label="Twitter">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.737-8.835L1.254 2.25H8.08l4.259 5.63 5.905-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+      </a>
+      <a href="https://www.instagram.com/comuchain" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
